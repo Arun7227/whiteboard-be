@@ -12,7 +12,7 @@ import { RealtimeModule } from './realtime/realtime.module';
 import { AttendanceModule } from './attendance/attendance.module';
 
 @Module({
-  imports: [  MongooseModule.forRoot("mongodb://localhost/whiteboard"),ConfigModule.forRoot({
+  imports: [  MongooseModule.forRoot(process.env.dbUrl ?? "mongodb://localhost/whiteboard"),ConfigModule.forRoot({
     isGlobal:true
   }),AuthModule, UsersModule, ClassroomModule, SubmissionModule, RealtimeModule, AttendanceModule],
   controllers: [AppController],
